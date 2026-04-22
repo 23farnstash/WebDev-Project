@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Moving Target Game</title>
+
+<nav>
+    <a href="../index.html">Home</a>
+</nav>
+
+<style>
+    body {
+        font-family: Arial;
+        text-align: center;
+        background: #f0f0f0;
+    }
+
+    h1 {
+        margin-top: 20px;
+    }
+
+    #gameArea {
+        width: 500px;
+        height: 500px;
+        margin: 20px auto;
+        background: white;
+        border: 2px solid black;
+        position: relative;
+        overflow: hidden;
+    }
+
+    #target {
+        width: 50px;
+        height: 50px;
+        background: red;
+        position: absolute;
+        cursor: pointer;
+        border-radius: 10px;
+    }
+
+    #score {
+        font-size: 20px;
+        margin-top: 10px;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🎮 Moving Target Game</h1>
+<p>Click the moving red box!</p>
+
+<div id="score">Score: 0</div>
+
+<div id="gameArea">
+    <div id="target"></div>
+</div>
+
+<script>
+let score = 0;
+let target = document.getElementById("target");
+let gameArea = document.getElementById("gameArea");
+
+let speed = 800; // lower = faster movement
+
+function moveTarget() {
+    let maxX = gameArea.clientWidth - 50;
+    let maxY = gameArea.clientHeight - 50;
+
+    let x = Math.random() * maxX;
+    let y = Math.random() * maxY;
+
+    target.style.left = x + "px";
+    target.style.top = y + "px";
+}
+
+// Click to score
+target.addEventListener("click", function () {
+    score++;
+    document.getElementById("score").innerText = "Score: " + score;
+});
+
+// Make it move constantly
+setInterval(moveTarget, speed);
+
+// Start position
+moveTarget();
+</script>
+
+</body>
+</html>
